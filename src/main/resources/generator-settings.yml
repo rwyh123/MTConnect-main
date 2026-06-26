@@ -1,0 +1,88 @@
+generator:
+  dynamic:
+
+
+    ranges:
+      # ==========================================
+      # 1. КООРДИНАТЫ И ПОЗИЦИОНИРОВАНИЕ (Positions)
+      # ==========================================
+      # Ось X (Ход до 800 мм, ошибка в сотых долях)
+      X-axis_position_MCS: { min: 100.0, max: 700.0, multiplier: 1.0 }
+      X-axis_position_WCS: { min: 10.0, max: 150.0, multiplier: 1.0 }
+      X-axis_position_ERROR: { min: -0.02, max: 0.02, multiplier: 5.0 } # В опасном режиме ошибка возрастает в 5 раз
+
+      # Ось Y (Ход до 600 мм)
+      Y-axis_position_MCS: { min: 100.0, max: 500.0, multiplier: 1.0 }
+      Y-axis_position_WCS: { min: 10.0, max: 150.0, multiplier: 1.0 }
+      Y-axis_position_ERROR: { min: -0.02, max: 0.02, multiplier: 5.0 }
+
+      # Ось Z (Ход до 500 мм)
+      Z-axis_position_MCS: { min: 200.0, max: 400.0, multiplier: 1.0 }
+      Z-axis_position_WCS: { min: -50.0, max: 10.0, multiplier: 1.0 }
+      Z-axis_position_ERROR: { min: -0.01, max: 0.01, multiplier: 5.0 }
+
+      # Шпиндель (Углы поворота 0-360 градусов)
+      Spindle_position_MCS: { min: 0.0, max: 360.0, multiplier: 1.0 }
+      Spindle_position_WCS: { min: 0.0, max: 360.0, multiplier: 1.0 }
+      Spindle_position_ERROR: { min: -0.1, max: 0.1, multiplier: 3.0 }
+
+      # ==========================================
+      # 2. ПОДАЧА И СКОРОСТИ (Feedrates & Velocities)
+      # ==========================================
+      # Линейная подача (мм/сек)
+      X-axis_feed: { min: 10.0, max: 25.0, multiplier: 1.5 }
+      Y-axis_feed: { min: 10.0, max: 25.0, multiplier: 1.5 }
+      Z-axis_feed: { min: 5.0, max: 15.0, multiplier: 1.5 }
+
+      # Процент переопределения подачи (override)
+      Feed_overrdataItemIde: { min: 90.0, max: 110.0, multiplier: 1.0 }
+
+      # Вращение шпинделя (Обороты в минуту)
+      Spindle_speed: { min: 2980.0, max: 3020.0, multiplier: 1.2 }
+      Spindle_angular_velocity: { min: 312.0, max: 316.0, multiplier: 1.2 } # Радианы или RPM в зависимости от логики
+      Spindle_smoothed_speed: { min: 2990.0, max: 3010.0, multiplier: 1.1 }
+
+      # ==========================================
+      # 3. ЭЛЕКТРИКА И ТЕМПЕРАТУРА ШПИНДЕЛЯ (Spindle Electrical)
+      # ==========================================
+      Spindle_smoothed_current: { min: 8.0, max: 12.0, multiplier: 2.0 }
+      Spindle_smoothed_torque: { min: 15.0, max: 25.0, multiplier: 1.8 }
+      Spindle_smoothed_active_power: { min: 3.0, max: 6.0, multiplier: 1.5 }
+      Spindle_smoothed_intermediate_circuit_voltage: { min: 215.0, max: 225.0, multiplier: 1.1 }
+      Spindle_motor_temperature: { min: 40.0, max: 55.0, multiplier: 1.6 }
+
+      # ==========================================
+      # 4. ЭЛЕКТРИКА И ТЕМПЕРАТУРА ОСЕЙ (Axes Electrical)
+      # ==========================================
+      # Ось X
+      X_Axis_smoothed_current: { min: 3.0, max: 5.0, multiplier: 2.0 }
+      X_Axis_smoothed_torque: { min: 5.0, max: 10.0, multiplier: 1.5 }
+      X_Axis_smoothed_active_power: { min: 1.0, max: 2.0, multiplier: 1.5 }
+      X_Axis_smoothed_intermediate_circuit_voltage: { min: 215.0, max: 225.0, multiplier: 1.1 }
+      X_Axis_motor_temperature: { min: 30.0, max: 40.0, multiplier: 1.4 }
+
+      # Ось Y (Обратите внимание на Y_Axis_Motor_temperature - так в вашем файле)
+      Y_Axis_smoothed_current: { min: 3.0, max: 5.0, multiplier: 2.0 }
+      Y_Axis_smoothed_torque: { min: 5.0, max: 10.0, multiplier: 1.5 }
+      Y_Axis_smoothed_active_power: { min: 1.0, max: 2.0, multiplier: 1.5 }
+      Y_Axis_smoothed_intermediate_circuit_voltage: { min: 215.0, max: 225.0, multiplier: 1.1 }
+      Y_Axis_Motor_temperature: { min: 30.0, max: 40.0, multiplier: 1.4 }
+
+      # Ось Z (Обратите внимание на Z_Axis_Motor_temperature)
+      Z_Axis_smoothed_current: { min: 4.0, max: 7.0, multiplier: 2.0 } # Z обычно нагружена сильнее (держит вес)
+      Z_Axis_smoothed_torque: { min: 8.0, max: 15.0, multiplier: 1.5 }
+      Z_Axis_smoothed_active_power: { min: 1.5, max: 3.0, multiplier: 1.5 }
+      Z_Axis_smoothed_intermediate_circuit_voltage: { min: 215.0, max: 225.0, multiplier: 1.1 }
+      Z_Axis_Motor_temperature: { min: 38.0, max: 42.0, multiplier: 1.3 }
+
+    states:
+      # ==========================================
+      # 5. ДИСКРЕТНЫЕ СОБЫТИЯ (Events)
+      # ==========================================
+      Operation_mode: ["AUTOMATIC", "AUTOMATIC", "MANUAL"] # Шанс AUTOMATIC в 2 раза выше
+      Program_status: ["RUNNING", "RUNNING", "IDLE"]
+      Program_Start: ["ACTIVE"] # Можно настроить генерацию времени старта позже, если потребуется
+      Program_Stop: ["INACTIVE"]
+      Door_open: ["CLOSED", "CLOSED", "CLOSED", "OPEN"] # Обычно дверь закрыта
+      Door_status_locked: ["LOCKED", "LOCKED", "UNLOCKED"]
+      Tool_dataItemId: ["T01", "T02", "T03", "T01", "T01"] # Имитация смены инструмента

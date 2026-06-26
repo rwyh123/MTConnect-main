@@ -1,0 +1,55 @@
+# === Порт приложения ===
+server:
+  port: 5050
+
+# === Поведение Spring Boot ===
+spring:
+  application:
+    name: MTConnect
+  main:
+    banner-mode: "off"
+  config:
+    import: "optional:classpath:generator-settings.yml"
+
+sim:
+  # Режим генерации данных:
+  # - csvTelemetrySource      чтение сырого датасета
+  # - dynamicTelemetrySource  настраиваемая генерация с аварийными режимами
+  # - profileTelemetrySource  чтение заранее подготовленного сценария
+  source: "profileTelemetrySource"
+
+  # Частота генерации тиков и отправки XML-кадров (в миллисекундах)
+  tickMs: 800
+
+  # Поведение при достижении конца траектории: начать сначала (true) или вернуть null (false)
+  loopAtEof: false
+
+  # === Блок настроек профиль-генератора (profileTelemetrySource) ===
+  profile:
+    # Путь к JSON-файлу, содержащему координаты для MCS и WCS одновременно
+    # combined_shapes
+    # circle
+    # stankin
+    # stankinFinal
+    path: "profiles/stankinFinal.json"
+
+  # === Настройки источника CSV ===
+  csvName: data.csv
+
+  # === Настройки динамического генератора ===
+  danger:
+    enabled: true      # UI тумблер: ВКЛ/ВЫКЛ
+    chance: 0.5       # Ползунок вероятности в UI (40%)
+
+  # === Метаданные станка ===
+  device:
+    name: "CNC_Mill_01"       # Имя вашего станка
+    uuid: "univ-123-456-789"  # Уникальный идентификатор (UUID)
+
+  # === Настройки маппинга столбцов JSON/CSV → MTConnect ===
+  mapping:
+    # Режим работы реестра маппинга: использовать ТОЛЬКО правила из файла rulesFile
+    mode: EXPLICIT_ONLY
+
+    # Внешний YAML с правилами маппинга параметров
+    rulesFile: classpath:mapping-rules.yaml
