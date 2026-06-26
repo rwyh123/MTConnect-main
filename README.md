@@ -137,9 +137,6 @@ curl -H "Accept: application/xml" http://localhost:8080/mtconnect/current
         subType: FAILURE
 
     
-## Дорожная карта:
-
- Разработки умной системы обработки csv
 
 ## Контакты
 
