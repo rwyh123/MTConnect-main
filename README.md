@@ -17,6 +17,13 @@ MT Connect, открытый и бесплатный протокол, увел�
 
 - REST-API: GET /mtconnect/current → application/xml. 
 
+## Стек технологий
+- Язык: Java
+- Фреймворк: Spring Boot (Core, Web)
+- Сборка: Gradle
+- Работа с данными: - JAXB — сериализация данных в строгий и валидный MTConnect XML.
+  - Jackson — парсинг JSON-профилей генерации.
+
 ## Требования:
 
 JDK: 17 или 21 (LTS)
